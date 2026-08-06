@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>Flowlist — Tasks, simplified</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-view" id="authView" aria-labelledby="welcomeTitle">
+        <div class="auth-intro">
+          <a class="brand" href="/" aria-label="Flowlist home"><span class="brand-mark">✓</span> Flowlist</a>
+          <p class="eyebrow">A calmer way to work</p>
+          <h1 id="welcomeTitle">Make space for what matters.</h1>
+          <p class="intro-copy">Organize the small things, finish the important ones, and keep your day moving.</p>
+          <div class="quote-card"><span>“</span><p>Clarity is not having fewer things to do. It’s knowing what to do next.</p></div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-mode="login">Sign in</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-mode="register">Create account</button>
+          </div>
+          <div class="form-heading">
+            <h2 id="authTitle">Welcome back</h2>
+            <p id="authSubtitle">Sign in to pick up where you left off.</p>
+          </div>
+          <form id="authForm" novalidate>
+            <label class="field name-field" hidden><span>Name</span><input id="registerName" name="name" type="text" autocomplete="name" placeholder="Your name" /></label>
+            <label class="field"><span>Email address</span><input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+            <label class="field"><span>Password</span><input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required /></label>
+            <p class="form-message" id="authMessage" aria-live="polite"></p>
+            <button class="primary-button" id="authSubmit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden aria-label="Your tasks">
+        <header class="topbar">
+          <a class="brand" href="/" aria-label="Flowlist home"><span class="brand-mark">✓</span> Flowlist</a>
+          <div class="user-menu"><span id="userGreeting">Hello</span><button class="text-button" id="logoutButton" type="button">Log out</button></div>
+        </header>
+        <div class="dashboard-content">
+          <section class="dashboard-heading">
+            <div><p class="eyebrow" id="todayLabel"></p><h1>Here’s your focus.</h1></div>
+            <div class="progress"><span id="progressText">0 of 0 complete</span><div class="progress-track"><span id="progressBar"></span></div></div>
+          </section>
+          <section class="task-composer" aria-labelledby="newTaskTitle">
+            <h2 id="newTaskTitle">Add a task</h2>
+            <form id="taskForm" class="composer-fields">
+              <label class="sr-only" for="taskTitle">Task title</label><input id="taskTitle" maxlength="120" placeholder="What needs to get done?" required />
+              <label class="sr-only" for="taskDescription">Task description</label><input id="taskDescription" maxlength="500" placeholder="Add a note (optional)" />
+              <button class="primary-button" type="submit">Add task <span aria-hidden="true">+</span></button>
+            </form>
+            <p class="form-message" id="taskMessage" aria-live="polite"></p>
+          </section>
+          <section class="tasks-section" aria-labelledby="taskListTitle">
+            <div class="section-title"><h2 id="taskListTitle">Your tasks</h2><button class="text-button" id="clearCompleted" type="button" hidden>Clear completed</button></div>
+            <div class="task-list" id="taskList" aria-live="polite"></div>
+            <div class="empty-state" id="emptyState" hidden><div class="empty-icon">✓</div><h2>Nothing on your list</h2><p>Add a task above to get started.</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <template id="taskTemplate"><article class="task-item"><button class="check-button" type="button" aria-label="Mark task complete"><span>✓</span></button><div class="task-details"><h3></h3><p></p></div><button class="delete-button" type="button" aria-label="Delete task">×</button></article></template>
+    <script src="script.js"></script>
+  </body>
+</html>
